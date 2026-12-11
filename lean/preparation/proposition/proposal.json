@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $n$, if the regular triangular-lattice hexagon",
+      "id": "positive-side-length",
+      "lean_fragment": "∀ n : ℕ, 0 < n →\n    (∃ pieces : Fin 4 → Finset (ℤ × ℤ × Bool),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the regular triangular-lattice hexagon $\\operatorname{hex}(n)$ of side length $n$",
+      "id": "regular-lattice-hexagon",
+      "lean_fragment": "  let hexagon : ℕ → Set (ℝ × ℝ) := fun n =>\n    {p | |p.1| ≤ (n : ℝ) ∧ |p.2| ≤ (n : ℝ) ∧ |p.1 + p.2| ≤ (n : ℝ)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A convex polyiamond is a nonempty union of unit triangles of the triangular lattice that forms a convex polygon.",
+      "id": "convex-polyiamonds",
+      "lean_fragment": "  let cellRegion : ℤ × ℤ × Bool → Set (ℝ × ℝ) := fun cell =>\n    {p |\n      let u : ℝ := p.1 - (cell.1 : ℝ)\n      let v : ℝ := p.2 - (cell.2.1 : ℝ)\n      0 ≤ u ∧ u ≤ 1 ∧ 0 ≤ v ∧ v ≤ 1 ∧\n        (if cell.2.2 = true then 1 ≤ u + v else u + v ≤ 1)}\n  let pieceRegion : Finset (ℤ × ℤ × Bool) → Set (ℝ × ℝ) := fun cells =>\n    {p | ∃ cell ∈ cells, p ∈ cellRegion cell}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "admits a partition into exactly four pairwise non-congruent convex polyiamonds of defect $2$",
+      "id": "exactly-four",
+      "lean_fragment": "    (∃ pieces : Fin 4 → Finset (ℤ × ℤ × Bool),\n      (∀ i : Fin 4, (pieces i).Nonempty ∧ Convex ℝ (pieceRegion (pieces i))) ∧\n      (∀ i j : Fin 4, i ≠ j →\n        Disjoint (pieces i) (pieces j) ∧\n          ¬ congruent (pieceRegion (pieces i)) (pieceRegion (pieces j))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The four pieces have pairwise disjoint interiors and their union is the hexagon.",
+      "id": "partition-interiors-and-cover",
+      "lean_fragment": "      (∀ i j : Fin 4, i ≠ j →\n        Disjoint (pieces i) (pieces j) ∧\n          ¬ congruent (pieceRegion (pieces i)) (pieceRegion (pieces j))) ∧\n      (∀ p : ℝ × ℝ, (∃ i : Fin 4, p ∈ pieceRegion (pieces i)) ↔ p ∈ hexagon n) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Congruence is with respect to all Euclidean plane isometries, including reflections.",
+      "id": "plane-congruence",
+      "lean_fragment": "  let squaredDistance : (ℝ × ℝ) → (ℝ × ℝ) → ℝ := fun p q =>\n    let u := p.1 - q.1\n    let v := p.2 - q.2\n    u ^ 2 + u * v + v ^ 2\n  let congruent : Set (ℝ × ℝ) → Set (ℝ × ℝ) → Prop := fun A B =>\n    ∃ f : (ℝ × ℝ) → (ℝ × ℝ),\n      Function.Bijective f ∧\n        (∀ p q : ℝ × ℝ, squaredDistance (f p) (f q) = squaredDistance p q) ∧\n        Set.image f A = B",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A piece's area is its number of unit triangles. The defect is the largest piece area minus the smallest.",
+      "id": "area-and-defect",
+      "lean_fragment": "  let defect : (Fin 4 → Finset (ℤ × ℤ × Bool)) → ℕ := fun pieces =>\n    let area : Fin 4 → ℕ := fun i => (pieces i).card\n    let largest := max (max (area 0) (area 1)) (max (area 2) (area 3))\n    let smallest := min (min (area 0) (area 1)) (min (area 2) (area 3))\n    largest - smallest",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "of defect $2$, must there be positive integers $m$ and $x$ such that $n=2m$ and $x^2-10m^2=1$?",
+      "id": "pell-necessity",
+      "lean_fragment": "      defect pieces = 2) →\n    ∃ m x : ℕ, 0 < m ∧ 0 < x ∧ n = 2 * m ∧ x ^ 2 = 10 * m ^ 2 + 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5843e79c8b2aa22beec2fc4363a1ddcc4c0759f7",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition asks for positive arithmetic witnesses for any positive side length admitting four pairwise noncongruent convex pieces of defect two. The length must be twice the first witness and the square of the second must be one plus ten times the square of the first.",
+      "credit": "Érika Roldán posed the necessity question in the first question of item Two in Section Ten. Her Corollary Five dot Five proves that the same Pell family suffices to construct four-piece partitions of defect two.",
+      "motivation": "Roldán’s construction gives four-piece partitions of defect two at side lengths in a Pell family. Her question asks whether every side length attaining defect two with four admissible pieces belongs to that family.",
+      "statement": "For every positive integer $n$, if the regular triangular-lattice hexagon $\\operatorname{hex}(n)$ of side length $n$ admits a partition into exactly four pairwise non-congruent convex polyiamonds of defect $2$, must there be positive integers $m$ and $x$ such that $n=2m$ and $x^2-10m^2=1$?",
+      "title": "Is the Pell condition necessary for four-piece hexagon partitions of defect two?"
+    },
+    "zh": {
+      "contribution": "冻结命题要求对每个存在合法四片剖分且亏量恰为二的正整数边长，找出两个正整数，使边长为第一个整数的两倍，且第二个整数的平方等于第一个整数平方的十倍加一。",
+      "credit": "埃里卡·罗尔丹在第十节第二项第一问提出必要性问题，并在推论五点五证明该佩尔族的边长都能构造出亏量为二的合法四片剖分。",
+      "motivation": "罗尔丹构造了佩尔族边长的四片剖分，亏量恰为二。原问考察这个族是否涵盖四片合法剖分达到亏量二的全部边长。",
+      "statement": "对每个正整数 $n$，若三角格上边长为 $n$ 的正六边形 $\\operatorname{hex}(n)$ 可以剖分成恰好四块两两不全等的凸多钻形，且亏量恰为 $2$，是否必有正整数 $m$ 和 $x$，使得 $n=2m$ 且 $x^2-10m^2=1$？",
+      "title": "亏量为二的正六边形四片剖分是否只出现在佩尔族中"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-182048-A143-FourPieceHexagonDefectTwoRequiresPellCondition",
+  "review_scope": {
+    "boundary_cases": "Side length one and all odd positive lengths stay in the domain. Regions include their boundaries, and pieces are permitted to share boundary points and edges.",
+    "correspondence": {
+      "conclusion": "There must be positive integral witnesses such that the side length is twice the first and the square of the second is one plus ten times the square of the first.",
+      "correspondence": "Integer lattice cells represent the pieces, and the affine coordinate embedding identifies the region definitions and all Euclidean isometries with their Lean counterparts.",
+      "definitions": "The target implements the cube-coordinate hexagon, elementary triangles, convex region unions, plane congruence, and the difference of extreme cell counts.",
+      "hypotheses": "The domain is every positive integral side length, and the antecedent is the existence of exactly four nonempty, mutually noncongruent convex pieces with disjoint interiors, exact coverage, and defect two.",
+      "reviewer": "site-review-ZLLpXb9hbI2fXo4gUhLV1OU8drI4QNaWYnG2LeEB-es",
+      "scope": "This is the necessity question in item Two. The separate questions concern defect one and a four-piece analogue of the arithmetic lower bound. Corollary Five dot Five gives the converse construction.",
+      "source_statement": "The first question in item Two of Section Ten asks whether four pieces reach defect two only on the Pell family from Corollary Five dot Five."
+    },
+    "dependencies": "The source definitions are on pages two, four and thirteen. The family is specified in Corollary Five dot Five, and the frozen Lean file imports Mathlib only.",
+    "domains": "Side lengths and arithmetic witnesses are positive natural numbers. Cell locations are integral, the cell orientation is Boolean, and regions are subsets of a real plane.",
+    "nonvacuity": "Corollary Five dot Five gives a partition at side length twelve with the two positive arithmetic witnesses six and nineteen and the four required areas.",
+    "preparer": "site-publication-5843e79c8b2aa22beec2fc4363a1ddcc4c0759f7",
+    "reviewer": "site-review-ZLLpXb9hbI2fXo4gUhLV1OU8drI4QNaWYnG2LeEB-es",
+    "source_sha256": "9f2271cbbd15967eb254209c3643b511a6fa846d419aea09618d1eff7715ec3c",
+    "target_digest": "9c38568183d26c45235ff394db7b7be1ce6c0ae0c5233fc5735546e0a17e3f38"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Érika Roldán"
+    ],
+    "locator": "Section Ten, further open problems, first question in item Two, page thirty-six",
+    "path": "README.md",
+    "prior_credit": "Érika Roldán proved in Corollary Five dot Five that every positive side length in the Pell family admits a four-piece partition of defect two.",
+    "revision": "5843e79c8b2aa22beec2fc4363a1ddcc4c0759f7",
+    "sha256": "9f2271cbbd15967eb254209c3643b511a6fa846d419aea09618d1eff7715ec3c"
+  },
+  "source_digest": "9f2271cbbd15967eb254209c3643b511a6fa846d419aea09618d1eff7715ec3c",
+  "sources": {
+    "README.md": {
+      "sha256": "9f2271cbbd15967eb254209c3643b511a6fa846d419aea09618d1eff7715ec3c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let cellRegion : ℤ × ℤ × Bool → Set (ℝ × ℝ) := fun cell =>\n    {p |\n      let u : ℝ := p.1 - (cell.1 : ℝ)\n      let v : ℝ := p.2 - (cell.2.1 : ℝ)\n      0 ≤ u ∧ u ≤ 1 ∧ 0 ≤ v ∧ v ≤ 1 ∧\n        (if cell.2.2 = true then 1 ≤ u + v else u + v ≤ 1)}\n  let pieceRegion : Finset (ℤ × ℤ × Bool) → Set (ℝ × ℝ) := fun cells =>\n    {p | ∃ cell ∈ cells, p ∈ cellRegion cell}\n  let hexagon : ℕ → Set (ℝ × ℝ) := fun n =>\n    {p | |p.1| ≤ (n : ℝ) ∧ |p.2| ≤ (n : ℝ) ∧ |p.1 + p.2| ≤ (n : ℝ)}\n  let squaredDistance : (ℝ × ℝ) → (ℝ × ℝ) → ℝ := fun p q =>\n    let u := p.1 - q.1\n    let v := p.2 - q.2\n    u ^ 2 + u * v + v ^ 2\n  let congruent : Set (ℝ × ℝ) → Set (ℝ × ℝ) → Prop := fun A B =>\n    ∃ f : (ℝ × ℝ) → (ℝ × ℝ),\n      Function.Bijective f ∧\n        (∀ p q : ℝ × ℝ, squaredDistance (f p) (f q) = squaredDistance p q) ∧\n        Set.image f A = B\n  let defect : (Fin 4 → Finset (ℤ × ℤ × Bool)) → ℕ := fun pieces =>\n    let area : Fin 4 → ℕ := fun i => (pieces i).card\n    let largest := max (max (area 0) (area 1)) (max (area 2) (area 3))\n    let smallest := min (min (area 0) (area 1)) (min (area 2) (area 3))\n    largest - smallest\n  ∀ n : ℕ, 0 < n →\n    (∃ pieces : Fin 4 → Finset (ℤ × ℤ × Bool),\n      (∀ i : Fin 4, (pieces i).Nonempty ∧ Convex ℝ (pieceRegion (pieces i))) ∧\n      (∀ i j : Fin 4, i ≠ j →\n        Disjoint (pieces i) (pieces j) ∧\n          ¬ congruent (pieceRegion (pieces i)) (pieceRegion (pieces j))) ∧\n      (∀ p : ℝ × ℝ, (∃ i : Fin 4, p ∈ pieceRegion (pieces i)) ↔ p ∈ hexagon n) ∧\n      defect pieces = 2) →\n    ∃ m x : ℕ, 0 < m ∧ 0 < x ∧ n = 2 * m ∧ x ^ 2 = 10 * m ^ 2 + 1\n",
+    "state": "preparing",
+    "target_digest": "9c38568183d26c45235ff394db7b7be1ce6c0ae0c5233fc5735546e0a17e3f38"
+  },
+  "target_id": "proposition"
+}

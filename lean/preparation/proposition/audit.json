@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The positivity guard includes side length one and every odd length and excludes zero.",
+      "clause": "positive-side-length",
+      "conclusion": "The consequent must hold for the same side length whenever its antecedent has a witness.",
+      "definitions": "The paper defines the side length of its regular lattice hexagon as an integer of at least one.",
+      "dependencies": "The domain uses natural numbers and positivity and introduces no theorem about even side lengths.",
+      "hypotheses": "The existence of an admissible partition enters the antecedent for each individual side length.",
+      "nonvacuity": "Corollary Five dot Five exhibits an admissible partition at side length twelve.",
+      "quantifiers": "The statement quantifies over every positive integral side length before asserting the conditional.",
+      "scope_and_credit": "Roldán gives the domain on page two and asks the four-piece question on page thirty-six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weak inequalities include all edges and vertices so that closed triangles can cover the hexagon.",
+      "clause": "regular-lattice-hexagon",
+      "conclusion": "The positive length in the Pell conclusion is the same length used in these three bounds.",
+      "definitions": "The three absolute bounds are the cube coordinate bounds in the paper, with the third coordinate the negative sum of the first two.",
+      "dependencies": "The paper identifies the cube coordinates on page thirteen and the regular hexagon on page two.",
+      "hypotheses": "The inequalities select the closed regular hexagon whose six sides lie along lattice lines.",
+      "nonvacuity": "For every positive integral side length these bounds describe a nondegenerate hexagon with elementary lattice cells.",
+      "quantifiers": "For each side length the piece regions are compared with one fixed hexagon at every plane point.",
+      "scope_and_credit": "Choosing the origin at the center fixes the placement of Roldán’s hexagon within the triangular lattice.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Closed triangles share lattice edges or vertices and convexity applies to the whole piece, including its boundary.",
+      "clause": "convex-polyiamonds",
+      "conclusion": "The Pell requirement concerns partitions whose piece regions satisfy these geometric conditions.",
+      "definitions": "An integer pair locates a unit axial parallelogram, and the Boolean chooses one of its two elementary triangles along the sum-coordinate diagonal.",
+      "dependencies": "Real affine convexity in axial coordinates agrees with convexity under the paper’s linear Euclidean embedding.",
+      "hypotheses": "The target separately requires each cell set to be nonempty and its union of elementary triangles to be convex.",
+      "nonvacuity": "Each elementary triangle has positive area, and a nonempty finite convex union is a convex polygon.",
+      "quantifiers": "Each of the four pieces has its own finite set of cells, and cell membership in a piece is existential.",
+      "scope_and_credit": "The elementary triangles and the convex polyiamond definition are taken from Roldán’s page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Nonemptiness and the pairwise conditions prevent padding the four slots with empty or repeated pieces.",
+      "clause": "exactly-four",
+      "conclusion": "The existence of one admissible family of the prescribed defect triggers the arithmetic consequence.",
+      "definitions": "A family member describes one piece by its finite cell set, and the piece region is the union of its cells.",
+      "dependencies": "The finite index type has four elements, and each indexed finite cell set is tested by predicates in the frozen target.",
+      "hypotheses": "Every family member is nonempty and convex, and distinct indices have disjoint cell sets and noncongruent regions.",
+      "nonvacuity": "The construction at side length twelve supplies four pieces with areas two hundred fifteen, two hundred sixteen twice, and two hundred seventeen.",
+      "quantifiers": "The existential witness is a family indexed by four elements, with obligations on every element and each distinct pair.",
+      "scope_and_credit": "Page four fixes the piece count in the admissible family, and page thirty-six explicitly asks about four pieces.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Closed cell unions may overlap on a shared edge or vertex while their interiors stay disjoint.",
+      "clause": "partition-interiors-and-cover",
+      "conclusion": "The pointwise equivalence gives exact union with the hexagon, including absence of any piece points outside it.",
+      "definitions": "Distinct elementary triangles have disjoint open interiors, and each elementary triangle has a unique lattice cell index.",
+      "dependencies": "This correspondence follows from the triangular lattice tessellation and the use of full closed cells.",
+      "hypotheses": "Disjoint cell sets encode disjoint piece interiors. A common open subset would contain a point in the interior of a shared elementary cell.",
+      "nonvacuity": "The four closed regions in the paper’s explicit side-length-twelve partition have exactly this boundary behavior.",
+      "quantifiers": "Disjointness is imposed on every distinct pair and the coverage equivalence ranges over every plane point.",
+      "scope_and_credit": "Roldán’s partition definition on page two specifies pairwise disjoint interiors and exact union.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The distance and image conditions include orientation-reversing motions and carry all boundary points along with the region.",
+      "clause": "plane-congruence",
+      "conclusion": "Pairs of equal area still need to satisfy noncongruence before the arithmetic consequence is required.",
+      "definitions": "The two unit basis vectors meet at sixty degrees, so the squared distance is the sum of the two squared coordinate differences and the product of those differences.",
+      "dependencies": "The coordinate change to the Euclidean plane is an invertible linear map and identifies the two squared metrics.",
+      "hypotheses": "The pairwise condition negates congruence for every pair of distinct pieces and tests the exact image of each region.",
+      "nonvacuity": "The construction’s two middle-sized pieces have equal area and different shapes, a trapezoid and a parallelogram.",
+      "quantifiers": "Congruence asks for a bijection of the whole plane with squared distances preserved for every pair of points.",
+      "scope_and_credit": "The criterion implements the isometries used on page two, with the lattice basis described on page thirteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The largest cardinality is at least the smallest, so natural subtraction yields the ordinary nonnegative difference.",
+      "clause": "area-and-defect",
+      "conclusion": "The consequent restricts the side lengths which can realize this exact extremal area difference.",
+      "definitions": "A cell contributes one area unit, and the finite set cardinality counts each elementary triangle once.",
+      "dependencies": "The definition uses finite cardinalities and nested extrema over the four explicit indices.",
+      "hypotheses": "The positive length and the whole partition predicate are accompanied by an exact defect of two.",
+      "nonvacuity": "At side length twelve the displayed piece areas differ by two between their extremes.",
+      "quantifiers": "The largest and smallest areas are taken over all four indexed pieces of the witness partition.",
+      "scope_and_credit": "Page two defines area and defect, and the first four-piece question on page thirty-six specifies defect two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Odd lengths remain in scope and a qualifying odd length would refute the implication. Positivity excludes the zero parameter.",
+      "clause": "pell-necessity",
+      "conclusion": "The length must be twice the first witness and the square of the second witness must equal one plus ten times the first square.",
+      "definitions": "A Pell-family side length is twice a positive integer for which ten times its square plus one is itself the square of a positive integer.",
+      "dependencies": "The additive natural-number equation is equivalent to the source subtraction equation over the integers.",
+      "hypotheses": "The hypothesis is an admissible partition of defect exactly two for the given positive side length.",
+      "nonvacuity": "The pair with first witness six and second witness nineteen occurs at side length twelve in the original construction.",
+      "quantifiers": "For every positive side length, a witness of the entire partition antecedent entails the existence of two positive integers.",
+      "scope_and_credit": "Roldán asks this necessity in the first question of item Two. Corollary Five dot Five gives Pell sufficiency.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7b38a0f6b6aee1741fb3ad8089b8cd64c1126e863f8ef7beb871b4274a88de4e",
+  "repository": "lean4human/L4H-20261211-182048-A143-FourPieceHexagonDefectTwoRequiresPellCondition",
+  "reviewer_operation": "site-review-ZLLpXb9hbI2fXo4gUhLV1OU8drI4QNaWYnG2LeEB-es",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Pages two, four and thirteen identify the geometry and admissible piece count. Page thirty-six item Two explicitly asks whether defect two occurs only on the family constructed on pages nineteen and twenty. The complete first question is captured by a universal conditional for every positive side length with exactly four admissible pieces and an existential Pell conclusion. The adjacent defect-one question and the arithmetic lower-bound question have their own statements.",
+  "source_digest": "9f2271cbbd15967eb254209c3643b511a6fa846d419aea09618d1eff7715ec3c",
+  "target_id": "proposition"
+}
