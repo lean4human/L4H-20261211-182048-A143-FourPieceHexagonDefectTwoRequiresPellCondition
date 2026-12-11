@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-182048-A143-FourPieceHexagonDefectTwoRequiresPellCondition",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $n$, if the regular triangular-lattice hexagon $\\operatorname{hex}(n)$ of side length $n$ admits a partition into exactly four pairwise non-congruent convex polyiamonds of defect $2$, must there be positive integers $m$ and $x$ such that $n=2m$ and $x^2-10m^2=1$?",
+          "title": "Is the Pell condition necessary for four-piece hexagon partitions of defect two?",
+          "value": "Determines whether the Pell family accounts for every side length that admits a four-piece partition of defect two."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，若三角格上边长为 $n$ 的正六边形 $\\operatorname{hex}(n)$ 可以剖分成恰好四块两两不全等的凸多钻形，且亏量恰为 $2$，是否必有正整数 $m$ 和 $x$，使得 $n=2m$ 且 $x^2-10m^2=1$？",
+          "title": "亏量为二的正六边形四片剖分是否只出现在佩尔族中",
+          "value": "判定佩尔族是否涵盖所有能够实现亏量为二的四片剖分的边长。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Érika Roldán"
+        ],
+        "locator": "Section Ten, further open problems, first question in item Two, page thirty-six",
+        "path": "README.md",
+        "prior_credit": "Érika Roldán proved in Corollary Five dot Five that every positive side length in the Pell family admits a four-piece partition of defect two.",
+        "revision": "5843e79c8b2aa22beec2fc4363a1ddcc4c0759f7",
+        "sha256": "9f2271cbbd15967eb254209c3643b511a6fa846d419aea09618d1eff7715ec3c"
+      },
+      "state": "preparing",
+      "target_digest": "9c38568183d26c45235ff394db7b7be1ce6c0ae0c5233fc5735546e0a17e3f38"
+    }
+  }
 }
