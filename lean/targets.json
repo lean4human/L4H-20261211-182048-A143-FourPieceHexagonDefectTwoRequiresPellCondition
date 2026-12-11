@@ -24,6 +24,30 @@
           "value": "判定佩尔族是否涵盖所有能够实现亏量为二的四片剖分的边长。"
         }
       },
+      "review": {
+        "boundary_cases": "Side length one and all odd positive lengths stay in the domain. Regions include their boundaries, and pieces are permitted to share boundary points and edges.",
+        "correspondence": {
+          "conclusion": "There must be positive integral witnesses such that the side length is twice the first and the square of the second is one plus ten times the square of the first.",
+          "correspondence": "Integer lattice cells represent the pieces, and the affine coordinate embedding identifies the region definitions and all Euclidean isometries with their Lean counterparts.",
+          "definitions": "The target implements the cube-coordinate hexagon, elementary triangles, convex region unions, plane congruence, and the difference of extreme cell counts.",
+          "hypotheses": "The domain is every positive integral side length, and the antecedent is the existence of exactly four nonempty, mutually noncongruent convex pieces with disjoint interiors, exact coverage, and defect two.",
+          "reviewer": "site-review-ZLLpXb9hbI2fXo4gUhLV1OU8drI4QNaWYnG2LeEB-es",
+          "scope": "This is the necessity question in item Two. The separate questions concern defect one and a four-piece analogue of the arithmetic lower bound. Corollary Five dot Five gives the converse construction.",
+          "source_statement": "The first question in item Two of Section Ten asks whether four pieces reach defect two only on the Pell family from Corollary Five dot Five."
+        },
+        "dependencies": "The source definitions are on pages two, four and thirteen. The family is specified in Corollary Five dot Five, and the frozen Lean file imports Mathlib only.",
+        "domains": "Side lengths and arithmetic witnesses are positive natural numbers. Cell locations are integral, the cell orientation is Boolean, and regions are subsets of a real plane.",
+        "evidence": {
+          "audit_sha256": "59c39035f88c75ac8cf37dcbab38e69b04cf69ff7a3d08aa1352d0658b88ecab",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7b38a0f6b6aee1741fb3ad8089b8cd64c1126e863f8ef7beb871b4274a88de4e"
+        },
+        "nonvacuity": "Corollary Five dot Five gives a partition at side length twelve with the two positive arithmetic witnesses six and nineteen and the four required areas.",
+        "preparer": "site-publication-5843e79c8b2aa22beec2fc4363a1ddcc4c0759f7",
+        "reviewer": "site-review-ZLLpXb9hbI2fXo4gUhLV1OU8drI4QNaWYnG2LeEB-es",
+        "source_sha256": "9f2271cbbd15967eb254209c3643b511a6fa846d419aea09618d1eff7715ec3c",
+        "target_digest": "9c38568183d26c45235ff394db7b7be1ce6c0ae0c5233fc5735546e0a17e3f38"
+      },
       "source": {
         "authors": [
           "Érika Roldán"
@@ -34,7 +58,7 @@
         "revision": "5843e79c8b2aa22beec2fc4363a1ddcc4c0759f7",
         "sha256": "9f2271cbbd15967eb254209c3643b511a6fa846d419aea09618d1eff7715ec3c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9c38568183d26c45235ff394db7b7be1ce6c0ae0c5233fc5735546e0a17e3f38"
     }
   }
