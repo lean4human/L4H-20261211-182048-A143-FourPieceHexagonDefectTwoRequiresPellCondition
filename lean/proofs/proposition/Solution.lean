@@ -74,10 +74,12 @@ private theorem mem_cell_region (c : Label) (z : Plane) :
 private theorem piece_region_eq (pieces : LabelledPieces) (i : Fin 4) :
     piece (mapPieces pieces) i = targetPieceRegion (pieces i) := by
   ext z
-  simp only [piece, mapPieces, realization, Set.mem_iUnion, exists_prop,
-    Finset.mem_map, Equiv.toEmbedding_apply, targetPieceRegion, Set.mem_ofPred_eq]
+  simp only [_root_.D5.S3.Geometry.Polygons.Roldan.FourPiece.piece, mapPieces, realization,
+    Set.mem_iUnion, exists_prop, Finset.mem_map, Equiv.toEmbedding_apply, targetPieceRegion,
+    Set.mem_ofPred_eq]
   constructor
-  · rintro ⟨_, ⟨c, hc, rfl⟩, hz⟩
+  · rintro ⟨d, ⟨c, hc, hcd⟩, hz⟩
+    subst d
     exact ⟨c, hc, (mem_cell_region c z).mp hz⟩
   · rintro ⟨c, hc, hz⟩
     exact ⟨cellEquiv c, ⟨c, hc, rfl⟩, (mem_cell_region c z).mpr hz⟩
